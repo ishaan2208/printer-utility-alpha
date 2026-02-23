@@ -19,6 +19,27 @@ The error occurs inside `escpos-usb` when it calls `usb.on('detach', ...)` — t
 
 ---
 
+## Windows: Zadig + libusbK Driver Required
+
+For **USB printing to work on Windows**, the printer must use a driver that exposes the device via **libusb**. The node **usb** package (and thus escpos-usb) relies on this.
+
+1. **Install Zadig**  
+   Download and run [Zadig](https://zadig.akeo.ie/) (e.g. from https://zadig.akeo.ie/).
+
+2. **Connect the USB printer** and ensure it is powered on and recognized by Windows.
+
+3. **In Zadig:**
+   - From the menu: **Options → List All Devices** (so the printer appears).
+   - Select your **USB printer** from the dropdown.
+   - Set the driver to **libusbK** (libusb-win32 is also possible; libusbK is preferred).
+   - Click **Replace Driver** (or **Install Driver** if no driver is installed).
+
+4. After the driver is replaced with **libusbK**, the printer will be accessible to the **usb** library and the escpos-usb + code patch arrangement will work.
+
+**Summary:** Without Zadig and the **libusbK** driver for the USB printer, the app may still throw `usb.on is not a function` after the code fix, or fail to open/find the device. Setting the printer to **libusbK** in Zadig is required for the whole arrangement to work.
+
+---
+
 ## Root Cause
 
 - **escpos-usb** expects the **usb** package to be the classic Node.js API: a single object that is an `EventEmitter` (with `.on()`, `.emit()`, etc.).
@@ -100,6 +121,7 @@ Keep this MD file in the repo and re-apply the two edits above to `node_modules/
 
 ## Quick Checklist for AI Agents / Future Developers
 
+- [ ] **Windows USB:** User has installed **Zadig**, set the USB printer’s driver to **libusbK**, and replaced/installed the driver so the device is accessible via libusb.
 - [ ] Error is `usb.on is not a function` and stack trace points to `escpos-usb/index.js`.
 - [ ] Open `node_modules/escpos-usb/index.js`.
 - [ ] Replace both occurrences of `usb = require('usb')` with the `usbModule.usb || usbModule` pattern as above.
