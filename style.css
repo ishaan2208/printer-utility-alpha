@@ -1,0 +1,51 @@
+:root {
+    --bg: #0b1220;
+    --card: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: rgba(255, 255, 255, 0.92);
+    --muted: rgba(255, 255, 255, 0.65);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  }
+  
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 30% 10%, rgba(163, 95, 255, 0.18), transparent 60%),
+                radial-gradient(900px 500px at 80% 30%, rgba(255, 95, 214, 0.12), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+  }
+  
+  .wrap { padding: 18px; display: grid; gap: 14px; }
+  
+  .top .title { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+  .top .sub { color: var(--muted); margin-top: 6px; }
+  
+  .card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+  
+  .cardTitle { font-weight: 700; margin-bottom: 10px; }
+  
+  .logs {
+    margin: 0;
+    height: 420px;
+    overflow: auto;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  
+  .foot .hint { color: var(--muted); }
+  .mono { font-family: var(--mono); }

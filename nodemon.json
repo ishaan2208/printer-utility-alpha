@@ -1,0 +1,6 @@
+{
+  "watch": ["main.js", "preload.js", "renderer.js", "index.html"],
+  "ext": "js,html",
+  "exec": "electron .",
+  "delay": "1000"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "printer-utility-app",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "nodemon --exec \"electron .\" --ext js,html",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.yourapp.id",
+    "productName": "Printer Utility App",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "assets/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icons/app-icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icons/app-icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icons/"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^30.0.8",
+    "electron-builder": "^24.13.3",
+    "electron-rebuild": "^3.2.9",
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "date": "^2.0.5",
+    "date-fns": "^3.6.0",
+    "escpos": "^3.0.0-alpha.6",
+    "escpos-usb": "^3.0.0-alpha.4",
+    "express": "^4.19.2",
+    "fns": "^1.0.0",
+    "html-to-text": "^9.0.5",
+    "serialport": "^12.0.0",
+    "usb": "^2.13.0"
+  }
+}

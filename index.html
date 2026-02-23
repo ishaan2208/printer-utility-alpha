@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AlphaStore Print Server</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="title">AlphaStore Print Server</div>
+        <div class="sub">Listening on <span class="mono">http://localhost:8001</span></div>
+      </header>
+
+      <section class="card">
+        <div class="cardTitle">Live Logs</div>
+        <pre id="logs" class="logs"></pre>
+      </section>
+
+      <footer class="foot">
+        <div class="hint mono">
+          Endpoints: <b>POST /print</b> (cashier payload), <b>GET /health</b>, <b>POST /raw</b>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
